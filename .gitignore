@@ -1,11 +1,28 @@
-# environment
-.env
+# Allowlist: everything is ignored unless it is listed here.
+# To share a new kind of file, add a line starting with !
+/*
 
-# adapter checkpoints (large binary files — don't commit)
-adapters_cuda/checkpoint-*/
+# Code
+!/.gitignore
+!/*.py
+!/*.sh
 
-#pycache
-__pycache__
+# Setup and docs
+!/requirements*.txt
+!/README.md
+!/MIGRATION_PLAN.md
+!/SETUP_WINDOWS.md
 
-# csv files
-ccess_log.csv
+# Network-traffic dataset (public source data, no lab logs)
+!/data/
+/data/*
+!/data/train.jsonl
+!/data/valid.jsonl
+!/data/test.jsonl
+!/data/feature_cols.json
+!/data/system_prompt.txt
+
+# Kept out on purpose:
+#   data_wazuh/, wazuh_logs/, attack_log.csv   real logs, usernames and IP addresses
+#   adapters/, adapters_cuda/                  large model files, recreated by training
+#   .env/, __pycache__/, .DS_Store             local files
